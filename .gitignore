@@ -20,9 +20,23 @@
 # production
 /build
 
+# vinext / Cloudflare Workers build output
+/dist/
+.vinext/
+.cloudflare/
+.wrangler/
+
+# secrets — never commit (real values live in Cloudflare Worker secrets)
+.env*
+.dev.vars*
+*.pem
+*.key
+
 # misc
 .DS_Store
-*.pem
+*.bak
+*.swp
+*~
 
 # debug
 npm-debug.log*
@@ -30,12 +44,26 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
-
 # vercel
 .vercel
 
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# AI agent local config, memory and installed skills
+.claude/
+.agents/
+skills-lock.json
+
+# private / personal content (repo is public)
+/lib
+/memory
+/photos
+/public/pokemon-cards
+/public/scrapbook
+/public/proposal-photoshoot
+*.ods
+
+# dotfiles must never sit in public/ — everything there is served to the internet
+/public/.*
