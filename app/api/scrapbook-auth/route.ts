@@ -1,6 +1,7 @@
 import { cookies } from 'next/headers';
 import { NextResponse } from 'next/server';
-import { createHash, createHmac, timingSafeEqual } from 'crypto';
+import { createHash, timingSafeEqual } from 'crypto';
+import { SESSION_COOKIE, sessionToken } from '@/app/scrapbook/session';
 
 // In-memory rate limiter — 10 attempts per 15 minutes per IP
 const RATE_LIMIT = 10;
@@ -56,10 +57,10 @@ export async function POST(request: Request) {
 
   const secret = process.env.COOKIE_SECRET;
   if (!secret) return NextResponse.json({ error: 'Misconfiguration' }, { status: 500 });
-  const token = createHmac('sha256', secret).update('scrapbook').digest('hex');
+  const token = sessionToken(secret);
 
   const cookieStore = await cookies();
-  cookieStore.set('scrapbook_session', token, {
+  cookieStore.set(SESSION_COOKIE, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
     sameSite: 'lax',
